@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
+    <!-- Encrypted settings, chat history and credentials live here. -->
     <exclude domain="sharedpref" path="voice_assistant_secure_prefs.xml"/>
+    <!-- The plaintext fallback the app uses when AndroidKeyStore cannot be initialized. It
+         holds the same settings and credentials, so it must never leave the device. -->
+    <exclude domain="sharedpref" path="voice_assistant_secure_prefs_fallback.xml"/>
+    <!-- Persona artwork is the user's own (often private) content. The app's own export,
+         Settings -> Backup, is the backup; the platform's cloud copy should not carry it. -->
+    <exclude domain="file" path="persona_images"/>
 </full-backup-content>

@@ -2,8 +2,13 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="voice_assistant_secure_prefs.xml"/>
+        <!-- The plaintext Keystore fallback holds the same settings and credentials. -->
+        <exclude domain="sharedpref" path="voice_assistant_secure_prefs_fallback.xml"/>
+        <exclude domain="file" path="persona_images"/>
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="voice_assistant_secure_prefs.xml"/>
+        <exclude domain="sharedpref" path="voice_assistant_secure_prefs_fallback.xml"/>
+        <exclude domain="file" path="persona_images"/>
     </device-transfer>
 </data-extraction-rules>
