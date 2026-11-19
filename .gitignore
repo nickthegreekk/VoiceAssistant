@@ -21,3 +21,11 @@ app/release/baselineProfiles/
 app/release/*.aab
 app/release/native-debug-symbols.zip
 .kotlin/
+# Signing material — never commit a keystore or its passwords. The release key belongs outside
+# the repository; these rules make an accidental copy inside it harmless.
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+signing.properties
