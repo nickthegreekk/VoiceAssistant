@@ -1314,7 +1314,11 @@ class AssistantService : Service() {
 
         loadSettings()
         createNotificationChannel()
-        syncOpenRouterPricing()
+        // Deliberately no automatic third-party call here. `syncOpenRouterPricing()` used to run
+        // on every service start: its 24-hour guard was in memory, so each process launch made
+        // the request to openrouter.ai regardless of what the user had configured. The Settings
+        // screen's "sync prices" button calls it with force = true; that is the only caller now,
+        // and the request stays user-initiated.
 
         serviceScope.launch {
             assistantState.collect { state ->
