@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
+    <!--
+        Cleartext stays permitted because users run Ollama, ComfyUI and gateways on their own
+        LAN over plain HTTP. User-installed CAs are NOT trusted: a local or self-signed server
+        is reached through the application's own trust-on-first-use client, which pins the
+        certificate per host and never consults the platform trust store. Trusting user CAs
+        here only widened every public HTTPS call made through the default client — cloud
+        providers send their API key in the Authorization header — where a user-installed CA
+        on the device could read it.
+    -->
     <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
-            <certificates src="user" />
         </trust-anchors>
     </base-config>
 </network-security-config>
