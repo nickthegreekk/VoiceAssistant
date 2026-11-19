@@ -31,3 +31,5 @@ Notes:
 - The repository still carries its two pre-existing uncommitted changes
   (`gradle/libs.versions.toml` AGP 9.5.0 → 9.5.1 and `app/release/output-metadata.json`); they
   are not part of the security commits.
+- The security rebuild carries **version 1.0.11 (versionCode 11)**; signing remains the
+  maintainer's Android Studio keystore flow, with the key kept outside the repository.
