@@ -85,8 +85,9 @@ dependencies {
     // Real org.json for JVM tests: the android.jar stub's JSONObject returns default
     // values under returnDefaultValues, which would make importLegacyBackup's parsing
     // untestable (has() always false). The real artifact shadows it on the test
-    // classpath only.
-    testImplementation("org.json:json:20240303")
+    // classpath only. 20260719 fixes CVE-2026-59171 (JSONTokener unbounded numeric string);
+    // the Linux port carries the same version at runtime.
+    testImplementation("org.json:json:20260719")
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

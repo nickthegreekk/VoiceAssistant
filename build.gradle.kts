@@ -1,12 +1,16 @@
 // Top-level build file where you can add configuration options common to all subprojects/modules.
 
-// Dependabot: AGP 9.5.0 brings org.bouncycastle:bcprov-jdk18on 1.80.2 onto the build script's
-// classpath (via com.android.tools.build:gradle-api / lint). That version is vulnerable to the
-// Name Constraints bypass fixed in 1.85. Force the patched version for the build tooling; this
-// is a build-classpath dependency only, nothing here reaches the app.
+// Dependabot: AGP 9.5.x brings org.bouncycastle:bcprov-jdk18on 1.80.2 onto the build script's
+// classpath (via com.android.tools.build:gradle-api / lint), and bcpkix-jdk18on 1.80.2 with it.
+// Those versions are vulnerable to the Name Constraints bypass (bcprov, patched in 1.85) and a
+// broken-algorithm issue (bcpkix, patched in 1.84). Force the patched versions for the build
+// tooling; these are build-classpath dependencies only, nothing here reaches the app.
 buildscript {
     configurations.classpath {
-        resolutionStrategy.force("org.bouncycastle:bcprov-jdk18on:1.85")
+        resolutionStrategy.force(
+            "org.bouncycastle:bcprov-jdk18on:1.85",
+            "org.bouncycastle:bcpkix-jdk18on:1.85",
+        )
     }
 }
 
