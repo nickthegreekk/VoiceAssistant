@@ -950,8 +950,10 @@ internal fun AssistantService.sendTextMessageToServer(inputText: String, current
                         .url(if (currentPersona.isTranslator) "$base/translate" else "$base/text-chat")
                         .post(finalRequestBody)
 
-                    if (!gw.username.isNullOrBlank()) {
-                        requestBuilder.header("Authorization", Credentials.basic(gw.username, gw.password ?: ""))
+                    // The full NONE/BASIC/API_KEY rule: this path was Basic-only, so an
+                    // API-key gateway 401'd the main chat turn.
+                    suggestedRepliesAuthHeader(gw)?.let {
+                        requestBuilder.header("Authorization", it)
                     }
 
                     val call = currentClient.newCall(requestBuilder.build())
@@ -1188,10 +1190,10 @@ internal fun AssistantService.fetchModels(config: ServerConfig? = null) {
                 for (url in endpoints) {
                     if (success) break
                     try {
-                        val requestBuilder = Request.Builder().url(url)
-                        if (!target.username.isNullOrBlank()) {
-                            requestBuilder.header("Authorization", Credentials.basic(target.username, target.password ?: ""))
-                        }
+                        // Full auth, not Basic alone: API_KEY means
+                        // `Authorization: Bearer <key>`.
+                        val requestBuilder =
+                            authorized(Request.Builder().url(url), target)
     
                         fastClient.newCall(requestBuilder.build()).execute().use { response ->
                             if (response.isSuccessful) {
@@ -3089,11 +3091,9 @@ internal fun AssistantService.dropModelCatalog(serverUrl: String) {
     }
 }
 
-/** Same credential rule `fetchModels` uses: basic auth when a username is set. */
+/** The NONE/BASIC/API_KEY rule; API_KEY sends `Authorization: Bearer <key>`. */
 private fun authorized(builder: Request.Builder, target: ServerConfig): Request.Builder {
-    if (!target.username.isNullOrBlank()) {
-        builder.header("Authorization", Credentials.basic(target.username, target.password ?: ""))
-    }
+    suggestedRepliesAuthHeader(target)?.let { builder.header("Authorization", it) }
     return builder
 }
 
