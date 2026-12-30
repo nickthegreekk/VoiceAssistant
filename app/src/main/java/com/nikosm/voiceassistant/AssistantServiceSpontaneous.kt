@@ -326,7 +326,7 @@ private suspend fun AssistantService.performSpontaneousOllamaCall(
         .url(url)
         .post(json.toString().toRequestBody("application/json".toMediaType()))
     // Same credential lookup the streaming path performs, keyed by the resolved URL.
-    _ollamaBaseUrls.value.find { it.url == resolvedBackend }?.let { config ->
+    findServerByUrl(_ollamaBaseUrls.value, resolvedBackend)?.let { config ->
         when (config.effectiveAuthType) {
             AuthType.NONE -> { /* no Authorization header */ }
             AuthType.BASIC -> if (!config.username.isNullOrBlank()) {

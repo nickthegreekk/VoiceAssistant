@@ -393,7 +393,7 @@ internal fun preflightSpontaneousServer(
     // The gateway (8880) is not an Ollama backend — same refusal the turn makes.
     if (stripped.isBlank() || stripped.contains(":8880")) return false
     val request = Request.Builder().url("$stripped/api/tags").get()
-    servers.find { it.url == stripped }?.let { config ->
+    findServerByUrl(servers, stripped)?.let { config ->
         when (config.effectiveAuthType) {
             AuthType.NONE -> Unit
             AuthType.BASIC -> if (!config.username.isNullOrBlank()) {

@@ -404,6 +404,18 @@ internal fun suggestedRepliesAuthHeader(config: ServerConfig): String? {
     }
 }
 
+/**
+ * The configured server behind [url], comparing addresses without surrounding whitespace or
+ * trailing slashes. Direct-Ollama callers resolve the address first (`trim()` and strip the
+ * trailing "/") and then look the ServerConfig back up to attach its credentials; a strict
+ * `it.url == resolved` missed a stored "http://host:11434/" (or " http://…") and silently sent
+ * no Authorization header on the very paths this lookup serves.
+ */
+internal fun findServerByUrl(servers: List<ServerConfig>, url: String): ServerConfig? {
+    val key = url.trim().trimEnd('/')
+    return servers.firstOrNull { it.url.trim().trimEnd('/') == key }
+}
+
 // The single source of truth for the assistant-voice filter: returns WHY a line
 // reads as the assistant speaking, or null when the line is usable. isAssistantVoiced
 // (used by parseAndFilterSuggestedReplies and its tests) is expressed in terms of this
